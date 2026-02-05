@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-orchestrator"
+version = "0.1.0"
+description = "Role-based task orchestration server for autonomous agent teams"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Agent Orchestrator Prototype" }]
+license = { text = "MIT" }
+
+[project.scripts]
+agent-orchestrator-http = "agent_orchestrator.server:main"
+agent-orchestrator-mcp-centralized = "agent_orchestrator.mcp_centralized:main"
+agent-orchestrator-mcp-blackboard = "agent_orchestrator.mcp_blackboard:main"
+agent-orchestrator-mcp-hierarchical = "agent_orchestrator.mcp_hierarchical:main"
+agent-orchestrator-mcp-market = "agent_orchestrator.mcp_market:main"
+
+[project.optional-dependencies]
+dev = []
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
